@@ -1,0 +1,51 @@
+name: VideoEditorMobile
+options:
+  bundleIdPrefix: com.duygu.videoeditor
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+targets:
+  VideoEditorMobile:
+    type: application
+    platform: iOS
+    sources:
+      - path: VideoEditorMobile
+    info:
+      path: VideoEditorMobile/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSMicrophoneUsageDescription: "Videonun üzerine kendi sesinizi kaydedebilmek için mikrofona erişim gerekiyor."
+        NSCameraUsageDescription: "Uygulama içinden video çekebilmek için kameraya erişim gerekiyor."
+        NSPhotoLibraryUsageDescription: "Düzenlemek için galerinizden video seçebilmeniz gerekiyor."
+        NSPhotoLibraryAddUsageDescription: "Dışa aktarılan videoyu galerinize kaydedebilmek için izin gerekiyor."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.duygu.videoeditor.mobile
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_PREVIEWS: true
+
+  VideoEditorMobileTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: VideoEditorMobileTests
+    dependencies:
+      - target: VideoEditorMobile
+
+schemes:
+  VideoEditorMobile:
+    build:
+      targets:
+        VideoEditorMobile: all
+        VideoEditorMobileTests: [test]
+    test:
+      targets:
+        - VideoEditorMobileTests
+    run:
+      config: Debug
